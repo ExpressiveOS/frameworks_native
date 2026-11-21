@@ -969,8 +969,7 @@ void SurfaceFlinger::bootFinished() {
 
 bool isDeviceConfiguredForGraphite() {
     return renderengine_graphite_vulkan(false) ||
-            (FlagManager::getInstance().graphite_renderengine_preview_rollout() &&
-             base::GetBoolProperty(PROPERTY_DEBUG_RENDERENGINE_GRAPHITE_PREVIEW_OPTIN, false)) ||
+            base::GetBoolProperty(PROPERTY_DEBUG_RENDERENGINE_GRAPHITE_PREVIEW_OPTIN, false) ||
             (FlagManager::getInstance().graphite_renderengine_preview2_rollout() &&
              base::GetBoolProperty(PROPERTY_DEBUG_RENDERENGINE_GRAPHITE_PREVIEW2_OPTIN, false)) ||
             (FlagManager::getInstance().graphite_renderengine_desktop_rollout() &&
@@ -11822,6 +11821,7 @@ status_t SurfaceComposerAIDL::checkReadFrameBufferPermission() {
     static const std::unordered_set<std::string> sExemptLaunchers = {
         "com.google.android.apps.nexuslauncher",
         "com.android.launcher3",
+        "dev.launcher.expressive.l3",
     };
 
     if (sExemptLaunchers.count(processName) != 0) {
