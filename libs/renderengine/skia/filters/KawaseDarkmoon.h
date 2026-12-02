@@ -58,7 +58,8 @@ public:
 
     sk_sp<SkImage> generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings& display,
                                           const uint32_t radius, const sk_sp<SkImage> blurInput,
-                                          const SkRect& blurRect) const override;
+                                          const SkRect& blurRect,
+                                          LayerSwapChain* /* swapChain */ = nullptr) const override;
 
 private:
     struct SurfaceCache {

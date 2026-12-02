@@ -168,12 +168,15 @@ bool KawaseDarkmoon::ensureSurface(SurfaceCache& cache, int index, SkiaGpuContex
         surface.reset();
     }
 
-    surface = context->createRenderTarget(info.makeWH(preferred.width(), preferred.height()));
+    surface = context->createRenderTarget(info.makeWH(preferred.width(), preferred.height()),
+                                          "KawaseDarkmoon");
     if (!surface) {
         context->purgeUnlockedScratchResources();
-        surface = context->createRenderTarget(info.makeWH(preferred.width(), preferred.height()));
+        surface = context->createRenderTarget(info.makeWH(preferred.width(), preferred.height()),
+                                              "KawaseDarkmoon");
         if (!surface && preferred != required) {
-            surface = context->createRenderTarget(info.makeWH(required.width(), required.height()));
+            surface = context->createRenderTarget(info.makeWH(required.width(), required.height()),
+                                                  "KawaseDarkmoon");
         }
     }
     return surface != nullptr;
@@ -216,7 +219,8 @@ sk_sp<SkImage> KawaseDarkmoon::generateTemporaryImage(SkiaGpuContext* context,
                                                       const DisplaySettings& display,
                                                       const uint32_t blurRadius,
                                                       const sk_sp<SkImage> input,
-                                                      const SkRect& blurRect) const {
+                                                      const SkRect& blurRect,
+                                                      LayerSwapChain* /* swapChain */) const {
     SFTRACE_CALL();
     LOG_ALWAYS_FATAL_IF(context == nullptr, "%s: Needs GPU context", __func__);
     LOG_ALWAYS_FATAL_IF(input == nullptr, "%s: Invalid input image", __func__);
